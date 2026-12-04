@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeWise – Student Grade Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 5L3 11.5L16 18L29 11.5L16 5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M7.5 14V21.5C7.5 23.8 11.3 26 16 26C20.7 26 24.5 23.8 24.5 21.5V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 12.5V21" stroke="#C5A76A" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="27.5" cy="22.5" r="1.5" fill="#C5A76A"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GradeWise</span>
+          <p class="brand-subtitle">A smarter way to calculate academic performance.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="intro-section" aria-labelledby="page-heading">
+        <span class="eyebrow">Academic Evaluation Tool</span>
+        <h1 id="page-heading">Student Grade Calculator</h1>
+        <p class="intro-description">
+          Enter a student's full name and marks across five core subjects (0–100 each) to compute total score,
+          average percentage, letter grade, and pass/fail status.
+        </p>
+      </section>
+
+      <div class="calculator-layout">
+        <section class="card form-card" aria-labelledby="form-heading">
+          <div class="card-header">
+            <h2 id="form-heading">Student Marks Entry</h2>
+            <span class="badge-max">Max: 500 Marks</span>
+          </div>
+
+          <form id="grade-form" novalidate>
+            <div id="form-alert" class="form-alert" role="alert" hidden></div>
+
+            <div class="form-group">
+              <label for="student-name">Student Full Name</label>
+              <input
+                type="text"
+                id="student-name"
+                name="studentName"
+                placeholder="e.g., Aarav Sharma"
+                autocomplete="name"
+                maxlength="80"
+                aria-describedby="student-name-error"
+              >
+              <p id="student-name-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="subjects-fieldset">
+              <legend>Subject Marks <span class="legend-hint">(0 to 100 per subject)</span></legend>
+
+              <div class="subjects-grid">
+                <div class="form-group">
+                  <label for="subject-1">Subject 1: Mathematics</label>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="subject-1"
+                    name="mathematics"
+                    class="subject-input"
+                    data-subject="Mathematics"
+                    placeholder="0 – 100"
+                    aria-describedby="subject-1-error"
+                  >
+                  <p id="subject-1-error" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="subject-2">Subject 2: Science</label>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="subject-2"
+                    name="science"
+                    class="subject-input"
+                    data-subject="Science"
+                    placeholder="0 – 100"
+                    aria-describedby="subject-2-error"
+                  >
+                  <p id="subject-2-error" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="subject-3">Subject 3: English</label>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="subject-3"
+                    name="english"
+                    class="subject-input"
+                    data-subject="English"
+                    placeholder="0 – 100"
+                    aria-describedby="subject-3-error"
+                  >
+                  <p id="subject-3-error" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="subject-4">Subject 4: Computer Science</label>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="subject-4"
+                    name="computerScience"
+                    class="subject-input"
+                    data-subject="Computer Science"
+                    placeholder="0 – 100"
+                    aria-describedby="subject-4-error"
+                  >
+                  <p id="subject-4-error" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="subject-5">Subject 5: Social Studies</label>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="subject-5"
+                    name="socialStudies"
+                    class="subject-input"
+                    data-subject="Social Studies"
+                    placeholder="0 – 100"
+                    aria-describedby="subject-5-error"
+                  >
+                  <p id="subject-5-error" class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" id="calculate-btn" class="btn btn-primary">
+                Calculate Results
+              </button>
+              <button type="button" id="reset-btn" class="btn btn-secondary">
+                Reset
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="results-column" aria-label="Results and grading reference">
+          <section id="results-section" class="card results-card" aria-labelledby="results-heading" aria-live="polite">
+            <div class="results-header">
+              <div>
+                <span class="results-kicker">Performance Summary</span>
+                <h2 id="results-heading">Academic Results</h2>
+              </div>
+              <span id="status-badge" class="status-badge status-idle">Pending</span>
+            </div>
+
+            <div id="results-placeholder" class="results-placeholder">
+              <p>Complete the student details and subject marks in the form, then select <strong>Calculate Results</strong> to view the academic summary.</p>
+            </div>
+
+            <div id="results-body" class="results-body" hidden>
+              <div class="student-banner">
+                <span class="result-label">Student Name</span>
+                <p id="result-student-name" class="student-name-value">—</p>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-tile">
+                  <span class="result-label">Total Marks</span>
+                  <p id="result-total-marks" class="metric-value">—</p>
+                </div>
+
+                <div class="metric-tile">
+                  <span class="result-label">Average Percentage</span>
+                  <p id="result-percentage" class="metric-value">—</p>
+                </div>
+
+                <div class="metric-tile metric-highlight">
+                  <span class="result-label">Final Grade</span>
+                  <p id="result-grade" class="metric-value grade-value">—</p>
+                </div>
+
+                <div class="metric-tile">
+                  <span class="result-label">Pass / Fail Status</span>
+                  <p id="result-status" class="metric-value">—</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card scale-card" aria-labelledby="scale-heading">
+            <h2 id="scale-heading">Grading Criteria</h2>
+            <ul class="scale-list">
+              <li><span class="grade-chip">A+</span><span>90% – 100%</span></li>
+              <li><span class="grade-chip">A</span><span>80% – 89%</span></li>
+              <li><span class="grade-chip">B</span><span>70% – 79%</span></li>
+              <li><span class="grade-chip">C</span><span>60% – 69%</span></li>
+              <li><span class="grade-chip">D</span><span>50% – 59%</span></li>
+              <li><span class="grade-chip grade-chip-low">F</span><span>Below 50%</span></li>
+            </ul>
+            <p class="pass-note">Minimum <strong>40%</strong> average (200 / 500) required to pass.</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>GradeWise | Academic Mini Project</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
